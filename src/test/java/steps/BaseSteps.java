@@ -1,6 +1,7 @@
 package steps;
 
 import io.qameta.allure.Step;
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
@@ -14,7 +15,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class BaseSteps {
 
     protected RequestSpecification spec() {
-        return given().baseUri(Constants.BASE_URI).contentType(ContentType.JSON);
+        return given()
+                .filter(new AllureRestAssured())
+                .baseUri(Constants.BASE_URI)
+                .contentType(ContentType.JSON);
     }
 
     @Step("Проверить код ответа: {expected}")

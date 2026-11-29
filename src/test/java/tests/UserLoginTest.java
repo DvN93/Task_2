@@ -55,6 +55,5 @@ public class UserLoginTest {
         userSteps.checkStatusCode(response, 401);
         userSteps.checkBodyValue(response, "success", false);
         userSteps.checkBodyValue(response, "message", "email or password are incorrect");
-        System.out.println(email + " / " + password);
     }
 }

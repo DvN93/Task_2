@@ -1,6 +1,6 @@
 package models;
 
-import io.qameta.allure.internal.shadowed.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class User {

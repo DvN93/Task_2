@@ -1,6 +1,7 @@
 package models;
 
-import io.qameta.allure.internal.shadowed.jackson.annotation.JsonInclude;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.util.List;
 

@@ -2,9 +2,9 @@ package steps;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
+import models.Order;
 
 import java.util.List;
-import java.util.Map;
 
 public class OrderSteps extends BaseSteps{
 
@@ -16,13 +16,13 @@ public class OrderSteps extends BaseSteps{
     @Step("Создать заказ с авторизацией")
     public Response createOrder(String accessToken, List<String> ingredients) {
         return spec().header("Authorization", accessToken)
-                .body(Map.of("ingredients", ingredients))
+                .body(new Order(ingredients))
                 .post(Constants.ORDERS_API);
     }
 
     @Step("Создать заказ без авторизации")
     public Response createOrderWithoutAuth(List<String> ingredients) {
-        return spec().body(Map.of("ingredients", ingredients)).post(Constants.ORDERS_API);
+        return spec().body(new Order(ingredients)).post(Constants.ORDERS_API);
     }
 
     @Step("Получить заказы пользователя с авторизацией")
